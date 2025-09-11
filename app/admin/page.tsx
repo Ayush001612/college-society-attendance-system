@@ -4,7 +4,7 @@ import { useRouter } from 'next/navigation';
 import AdminDashboard from './dashboard/page';
 import EventManagement from './events/page';
 import QRScanner from './scanner/page';
-import AttendanceTable from './attendence/page';
+import AttendanceTable from './attendence/attendance';
 interface AdminUser {
   id: string;
   name: string;
