@@ -45,11 +45,7 @@ import { db } from '@/firebaseconfig'; // adjust path if needed
 import * as XLSX from 'xlsx';
 import { saveAs } from 'file-saver';
 
-interface AttendanceTableProps {
-  onNavigate: (view: string) => void;
-  onLogout: () => void;
-  adminUser: { id: string; name: string; email: string } | null;
-}
+// Page components must not declare props in Next.js App Router
 
 interface Student {
   id: string;
@@ -62,11 +58,16 @@ interface Student {
   timestamp?: Timestamp;
 }
 
+// Accept props without declaring a custom Page props type to keep Next.js happy
 export default function AttendanceTable({
   onNavigate,
   onLogout,
   adminUser,
-}: AttendanceTableProps) {
+}: {
+  onNavigate?: (view: string) => void;
+  onLogout?: () => void;
+  adminUser?: { id: string; name: string; email: string } | null;
+} = {}) {
   const [filterDomain, setFilterDomain] = useState('all');
   const [filterStatus, setFilterStatus] = useState('all');
 
@@ -231,9 +232,9 @@ export default function AttendanceTable({
   return (
     <AdminLayout
       currentView='attendance-table'
-      onNavigate={onNavigate}
-      onLogout={onLogout}
-      adminUser={adminUser}
+      onNavigate={onNavigate ?? (() => {})}
+      onLogout={onLogout ?? (() => {})}
+      adminUser={adminUser ?? null}
     >
       <div className='p-6'>
         {/* Header */}
