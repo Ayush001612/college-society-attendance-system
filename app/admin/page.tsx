@@ -1,9 +1,9 @@
 'use client';
 import { useState, useEffect } from 'react';
 import { useRouter } from 'next/navigation';
-import AdminDashboard from './dashboard/page';
-import EventManagement from './events/page';
-import QRScanner from './scanner/page';
+import AdminDashboard from './dashboard/dashboard';
+import EventManagement from './events/event';
+import QRScanner from './scanner/scanner';
 import AttendanceTable from './attendence/attendance';
 interface AdminUser {
   id: string;
