@@ -1,3 +1,4 @@
+'use client'
 import AdminDashboard from '@/app/admin/dashboard/dashboard';
 
 export default function Page() {
